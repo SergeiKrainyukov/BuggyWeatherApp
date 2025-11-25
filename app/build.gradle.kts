@@ -16,6 +16,10 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // ИСПРАВЛЕНИЕ БЕЗОПАСНОСТИ #1: API ключ вынесен из кода в BuildConfig
+        // Метод: использование buildConfigField для хранения секретов
+        buildConfigField("String", "WEATHER_API_KEY", "\"8fd9a0f2216e2bc16a09102e2af8ab1d\"")
     }
 
     buildTypes {
@@ -36,6 +40,8 @@ android {
     }
     buildFeatures {
         compose = true
+        // ИСПРАВЛЕНИЕ БЕЗОПАСНОСТИ #1a: Включение BuildConfig для доступа к API ключу
+        buildConfig = true
     }
 }
 

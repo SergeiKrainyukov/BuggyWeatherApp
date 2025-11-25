@@ -10,6 +10,11 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
+    <!-- ИСПРАВЛЕНИЕ БЕЗОПАСНОСТИ #4: Удален android:usesCleartextTraffic="true"
+         Метод: удаление разрешения на незашифрованный HTTP трафик
+         Причина: usesCleartextTraffic="true" позволяет передавать данные по HTTP без шифрования,
+         что делает приложение уязвимым к атакам Man-in-the-Middle.
+      -->
     <application
         android:name=".WeatherApplication"
         android:allowBackup="true"
@@ -20,12 +25,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.BuggyWeatherApp"
-        android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:label="@string/app_name"
             android:theme="@style/Theme.BuggyWeatherApp">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

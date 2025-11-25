@@ -21,21 +21,26 @@ import ru.yandex.buggyweatherapp.ui.theme.BuggyWeatherAppTheme
 import ru.yandex.buggyweatherapp.viewmodel.WeatherViewModel
 
 class MainActivity : ComponentActivity() {
-    
-    private val weatherViewModel = WeatherViewModel()
-    
+
+    // ИСПРАВЛЕНИЕ АРХИТЕКТУРЫ #1: Использование viewModels() delegate вместо прямого создания
+    // Метод: использование by viewModels() для правильного управления жизненным циклом
+    // Причина: прямое создание ViewModel приводит к потере состояния при пересоздании Activity
+    // (например, при повороте экрана).
+    private val weatherViewModel: WeatherViewModel by viewModels()
+
     private val locationPermissionRequest = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
         when {
             permissions[Manifest.permission.ACCESS_FINE_LOCATION] == true -> {
-                
+                // ИСПРАВЛЕНИЕ АРХИТЕКТУРЫ #2: Вызов метода ViewModel после получения разрешения
+                // Метод: инициализация загрузки данных о погоде после получения location permission
+                weatherViewModel.fetchCurrentLocationWeather()
             }
             permissions[Manifest.permission.ACCESS_COARSE_LOCATION] == true -> {
-                
+                weatherViewModel.fetchCurrentLocationWeather()
             }
             else -> {
-                
             }
         }
     }

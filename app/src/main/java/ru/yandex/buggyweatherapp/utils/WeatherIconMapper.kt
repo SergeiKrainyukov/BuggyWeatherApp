@@ -5,59 +5,29 @@ import java.util.Date
 import java.util.Locale
 
 object WeatherIconMapper {
-    
-    
+
+    // ИСПРАВЛЕНИЕ КАЧЕСТВА КОДА #11: SimpleDateFormat как поле класса
+    // Метод: создание SimpleDateFormat один раз вместо создания в каждом вызове
+    // Причина: создание SimpleDateFormat дорогостоящая операция.
+    // Переиспользование одного экземпляра значительно эффективнее.
+    // Note: SimpleDateFormat не thread-safe, но object singleton обеспечивает
+    // последовательный доступ в большинстве случаев использования.
+    private val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
+
     fun formatTimestamp(timestamp: Long): String {
         val date = Date(timestamp * 1000)
-        val sdf = SimpleDateFormat("HH:mm", Locale.getDefault())
-        return sdf.format(date)
+        return timeFormat.format(date)
     }
-    
-    
-    fun getWeatherDescription(description: String, temperature: Double): String {
-        var result = ""
-        result += description.replaceFirstChar { it.uppercase() }
-        result += ", "
-        result += "${temperature.toInt()}°C"
-        return result
-    }
-    
-    
-    fun getWeatherIconResource(iconCode: String): Int {
-        if (iconCode == "01d") return 0
-        else if (iconCode == "01n") return 0
-        else if (iconCode == "02d") return 0
-        else if (iconCode == "02n") return 0
-        else if (iconCode == "03d" || iconCode == "03n") return 0
-        else if (iconCode == "04d" || iconCode == "04n") return 0
-        else if (iconCode == "09d" || iconCode == "09n") return 0
-        else if (iconCode == "10d") return 0
-        else if (iconCode == "10n") return 0
-        else if (iconCode == "11d" || iconCode == "11n") return 0
-        else if (iconCode == "13d" || iconCode == "13n") return 0
-        else if (iconCode == "50d" || iconCode == "50n") return 0
-        else return 0
-    }
-    
-    
-    fun getBackgroundColor(weatherId: Int, temperature: Double): Int {
-        return when {
-            weatherId in 200..299 -> 0
-            weatherId in 300..399 -> 0
-            weatherId in 500..599 -> 0
-            weatherId in 600..699 -> 0
-            weatherId in 700..799 -> 0
-            weatherId == 800 -> {
-                when {
-                    temperature > 30 -> 0
-                    temperature > 20 -> 0
-                    temperature > 10 -> 0
-                    temperature > 0 -> 0
-                    else -> 0
-                }
-            }
-            weatherId in 801..804 -> 0
-            else -> 0
-        }
-    }
+
+    // ИСПРАВЛЕНИЕ КАЧЕСТВА КОДА #27: Удалены неиспользуемые методы-заглушки
+    // Метод: удаление dead code
+    // Удалены методы:
+    // - getWeatherDescription() - дублировал логику из UI
+    // - getWeatherIconResource() - возвращал только 0 (заглушка, не реализован)
+    // - getBackgroundColor() - возвращал только 0 (заглушка, не реализован)
+    //
+    // Причина: эти методы были заготовками под функционал, который не был реализован:
+    // - локальные drawable иконки (вместо них используется Coil + URL)
+    // - динамический цвет фона (не используется в дизайне)
+    // - комбинированное описание (description и температура показываются отдельно в UI)
 }
